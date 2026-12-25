@@ -4,7 +4,7 @@ import Network
 
 /// Handles one-tap Canon EOS R6 Mark II connection via USB-C (ImageCaptureCore)
 /// and local Wi-Fi FTP passive listener (port 2121).
-final class CameraIngestManager: NSObject, ICDeviceBrowserDelegate, ICCameraDeviceDelegate {
+final class CameraIngestManager: NSObject, ICDeviceBrowserDelegate, ICCameraDeviceDelegate, ICCameraDeviceDownloadDelegate {
     var onStatusChange: ((Bool, String) -> Void)?
     var onPhotoAdded: ((SharedPhoto) -> Void)?
 
@@ -104,12 +104,16 @@ final class CameraIngestManager: NSObject, ICDeviceBrowserDelegate, ICCameraDevi
 
     func cameraDevice(_ camera: ICCameraDevice, didRemove items: [ICCameraItem]) {}
     func cameraDevice(_ camera: ICCameraDevice, didRenameItems items: [ICCameraItem]) {}
+    func cameraDevice(_ camera: ICCameraDevice, didReceiveThumbnail thumbnail: CGImage?, for item: ICCameraItem, error: (any Error)?) {}
+    func cameraDevice(_ camera: ICCameraDevice, didReceiveMetadata metadata: [AnyHashable: Any]?, for item: ICCameraItem, error: (any Error)?) {}
     func cameraDeviceDidChangeCapability(_ camera: ICCameraDevice) {}
     func cameraDeviceDidEnableAccessRestriction(_ device: ICDevice) {}
     func cameraDeviceDidRemoveAccessRestriction(_ device: ICDevice) {}
     func deviceDidBecomeReady(withCompleteContentCatalog device: ICCameraDevice) {}
 
-    @objc private func didDownloadFile(_ file: ICCameraFile, error: Error?, options: [String: Any], contextInfo: UnsafeMutableRawPointer?) {
+    // MARK: - ICCameraDeviceDownloadDelegate
+
+    @objc func didDownloadFile(_ file: ICCameraFile, error: (any Error)?, options: [String: Any], contextInfo: UnsafeMutableRawPointer?) {
         guard error == nil, let name = file.name else { return }
         let url = cacheDir.appendingPathComponent(name)
         let photo = SharedPhoto(

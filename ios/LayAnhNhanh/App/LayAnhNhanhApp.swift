@@ -44,7 +44,7 @@ final class AppState: ObservableObject {
     @Published var selectedPhotoIDs: Set<String> = []
     @Published var activeSessionCode: String = ""
     @Published var useCloudShare: Bool = true
-    @Published var cloudBaseURL: String = "https://pimax-share.example.com"
+    @Published var cloudBaseURL: String = "https://pimax-studio.cloud.run"
     @Published var hotspotSSID: String = ""
     @Published var hotspotPassword: String = ""
     @Published var localServerPort: UInt16 = 8080
