@@ -106,6 +106,7 @@ final class CameraIngestManager: NSObject, ICDeviceBrowserDelegate, ICCameraDevi
     func cameraDevice(_ camera: ICCameraDevice, didRenameItems items: [ICCameraItem]) {}
     func cameraDevice(_ camera: ICCameraDevice, didReceiveThumbnail thumbnail: CGImage?, for item: ICCameraItem, error: (any Error)?) {}
     func cameraDevice(_ camera: ICCameraDevice, didReceiveMetadata metadata: [AnyHashable: Any]?, for item: ICCameraItem, error: (any Error)?) {}
+    func cameraDevice(_ camera: ICCameraDevice, didReceivePTPEvent eventData: Data) {}
     func cameraDeviceDidChangeCapability(_ camera: ICCameraDevice) {}
     func cameraDeviceDidEnableAccessRestriction(_ device: ICDevice) {}
     func cameraDeviceDidRemoveAccessRestriction(_ device: ICDevice) {}
