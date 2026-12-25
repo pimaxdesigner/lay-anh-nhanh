@@ -10,7 +10,7 @@ final class CameraIngestManager: NSObject, ICDeviceBrowserDelegate, ICCameraDevi
 
     private var deviceBrowser: ICDeviceBrowser?
     private var activeCamera: ICCameraDevice?
-    private var ftpListener: NWListener?
+    private var ftpServer: FTPIngestServer?
 
     private lazy var cacheDir: URL = {
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
@@ -33,25 +33,24 @@ final class CameraIngestManager: NSObject, ICDeviceBrowserDelegate, ICCameraDevi
     }
 
     func startFTPListener(port: UInt16 = 2121) {
-        guard ftpListener == nil else { return }
-        do {
-            let listener = try NWListener(using: .tcp, on: NWEndpoint.Port(rawValue: port)!)
-            listener.stateUpdateHandler = { [weak self] state in
-                if case .ready = state {
-                    self?.onStatusChange?(self?.activeCamera != nil, "Sẵn sàng nhận ảnh FTP cổng \(port)")
-                }
+        if ftpServer == nil {
+            let server = FTPIngestServer(cacheDir: cacheDir)
+            server.onStatusChange = { [weak self] text in
+                self?.onStatusChange?(self?.activeCamera != nil || text.contains("đã kết nối") || text.contains("Đã nhận"), text)
             }
-            listener.newConnectionHandler = { conn in
-                // Full passive FTP session handling (USER/PASS/PASV/STOR) plugs in here.
-                conn.start(queue: .global(qos: .userInitiated))
-                let greeting = Data("220 Pimax Studio LayAnhNhanh FTP Ready\r\n".utf8)
-                conn.send(content: greeting, completion: .contentProcessed { _ in })
+            server.onFileReceived = { [weak self] url, name in
+                guard name.uppercased().hasSuffix(".JPG") || name.uppercased().hasSuffix(".JPEG") else { return }
+                let photo = SharedPhoto(
+                    id: name.replacingOccurrences(of: ".JPG", with: "", options: .caseInsensitive),
+                    name: name,
+                    fileURL: url,
+                    capturedAt: Date()
+                )
+                self?.onPhotoAdded?(photo)
             }
-            listener.start(queue: .global(qos: .userInitiated))
-            ftpListener = listener
-        } catch {
-            onStatusChange?(false, "Không mở được FTP: \(error.localizedDescription)")
+            ftpServer = server
         }
+        ftpServer?.start(port: port)
     }
 
     // MARK: - ICDeviceBrowserDelegate
