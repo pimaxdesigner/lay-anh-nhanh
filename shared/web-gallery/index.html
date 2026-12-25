@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0f12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8b873'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='36' fill='%231a1309'%3EP%3C/text%3E%3C/svg%3E" />
+  <title>Pimax Studio — Lấy Ảnh Nhanh</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic ambient blurred backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+    <img id="ambientPhoto" class="ambient-photo" alt="" />
+    <div class="ambient-scrim"></div>
+  </div>
+
+  <!-- Zalo In-App Browser Notice -->
+  <div id="zaloBanner" class="glass-banner hidden" role="status">
+    <div class="glass-banner-icon" aria-hidden="true">
+      <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+    </div>
+    <div class="glass-banner-text">
+      <strong>Mẹo lưu ảnh dễ hơn:</strong> Bấm dấu <b>⋮</b> góc trên phải → chọn <b>Mở bằng trình duyệt</b> (Safari / Chrome).
+    </div>
+    <button id="dismissZaloBtn" class="icon-pill" aria-label="Đóng">
+      <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Sticky iOS Glass Top Bar -->
+  <header class="top-nav glass-surface">
+    <div class="brand-lockup">
+      <div class="brand-monogram" aria-hidden="true">P</div>
+      <div class="brand-meta">
+        <span class="brand-name" id="studioName">Pimax Studio</span>
+        <span class="brand-sub" id="sessionLabel">Phiên chia sẻ nhanh</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="live-pill">
+        <span class="live-dot"></span>
+        <span id="photoCountBadge">0 ảnh</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Editorial Glass Card -->
+    <section class="hero-card glass-surface">
+      <div class="hero-copy">
+        <p class="hero-eyebrow" id="heroEyebrow">CANON EOS R6 MARK II • LẤY ẢNH TỨC THÌ</p>
+        <h1 class="hero-title" id="heroTitle">Khoảnh khắc của bạn</h1>
+        <p class="hero-desc">
+          Chọn tấm ảnh bạn thích, tự bấm chỉnh màu phóng sự cưới / chân dung, làm mịn da rồi bấm <strong>Lưu về điện thoại</strong>.
+        </p>
+      </div>
+      <div class="hero-chips">
+        <button id="btnStartMulti" class="glass-btn glass-btn-soft">
+          <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.3 2.3 4.8-5"/></svg>
+          Chọn nhiều ảnh
+        </button>
+        <button id="btnOpenFirstEdit" class="glass-btn glass-btn-primary">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          Mở &amp; chỉnh ảnh
+        </button>
+      </div>
+    </section>
+
+    <!-- Quick Filter Bar -->
+    <div class="section-head">
+      <h2 class="section-title">Ảnh của bạn</h2>
+      <span class="section-hint" id="gridHint">Chạm vào ảnh để chỉnh &amp; lưu</span>
+    </div>
+
+    <!-- Photo Grid -->
+    <section id="photoGrid" class="photo-grid" aria-live="polite"></section>
+
+    <div id="emptyState" class="empty-card glass-surface hidden">
+      <div class="empty-icon" aria-hidden="true">
+        <svg class="ui-ico-lg" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <h3>Chưa có ảnh trong phiên này</h3>
+      <p>Ảnh từ máy ảnh Canon R6 II sẽ tự hiện lên đây ngay khi nhiếp ảnh gia gửi vào phiên QR của bạn.</p>
+    </div>
+
+    <!-- Pimax Studio Contact Card -->
+    <section class="studio-card glass-surface">
+      <div class="studio-card-top">
+        <div class="brand-monogram brand-monogram-lg" aria-hidden="true">P</div>
+        <div>
+          <h3 class="studio-card-name" id="footerStudioName">Pimax Studio</h3>
+          <p class="studio-card-role">Phóng sự cưới • Chân dung • Sự kiện</p>
+        </div>
+      </div>
+      <div class="studio-actions">
+        <a id="callLink" href="tel:0963594519" class="glass-btn glass-btn-primary">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Gọi 0963 594 519
+        </a>
+        <a id="zaloLink" href="https://zalo.me/0963594519" target="_blank" rel="noopener" class="glass-btn glass-btn-soft">
+          <svg class="ui-ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Nhắn Zalo
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating iOS Glass Dock -->
+  <nav id="floatingDock" class="floating-dock glass-surface">
+    <button id="dockSelectBtn" class="dock-btn">
+      <svg class="ui-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.3 2.3 4.8-5"/></svg>
+      <span id="dockSelectLabel">Chọn nhiều</span>
+    </button>
+    <button id="dockDownloadBtn" class="dock-btn dock-btn-primary hidden">
+      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span id="dockDownloadLabel">Tải 0 ảnh</span>
+    </button>
+    <a id="dockContactBtn" href="tel:0963594519" class="dock-btn">
+      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Pimax</span>
+    </a>
+  </nav>
+
+  <!-- Full-Screen Liquid Glass Photo Editor & Viewer -->
+  <div id="editorModal" class="editor-modal hidden" role="dialog" aria-modal="true" aria-label="Chỉnh sửa và lưu ảnh">
+    <div class="editor-backdrop"></div>
+
+    <div class="editor-shell">
+      <!-- Editor Top Bar -->
+      <div class="editor-topbar glass-surface">
+        <button id="closeEditorBtn" class="editor-nav-btn">
+          <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          Đóng
+        </button>
+        <div class="editor-counter" id="editorCounter">1 / 1</div>
+        <button id="compareBtn" class="editor-nav-btn">So sánh</button>
+      </div>
+
+      <!-- Canvas Stage -->
+      <div class="editor-stage">
+        <button id="prevPhotoBtn" class="stage-arrow stage-prev glass-surface" aria-label="Ảnh trước">‹</button>
+        <div class="canvas-wrap">
+          <canvas id="editorCanvas"></canvas>
+          <div id="editorLoading" class="canvas-loader glass-surface hidden">Đang xử lý màu…</div>
+          <div id="compareBadge" class="compare-badge glass-surface hidden">ẢNH GỐC</div>
+        </div>
+        <button id="nextPhotoBtn" class="stage-arrow stage-next glass-surface" aria-label="Ảnh sau">›</button>
+      </div>
+
+      <!-- Bottom Glass Control Sheet -->
+      <div class="editor-panel glass-surface">
+        <!-- Category Tabs -->
+        <div class="editor-tabs" role="tablist">
+          <button class="tab-pill active" data-tab="lut">Màu LUT</button>
+          <button class="tab-pill" data-tab="beauty">Làm đẹp</button>
+          <button class="tab-pill" data-tab="adjust">Chỉnh cơ bản</button>
+          <button class="tab-pill" data-tab="crop">Cắt &amp; Khung</button>
+        </div>
+
+        <!-- Tab: LUT -->
+        <div id="tab-lut" class="tab-pane active">
+          <div class="lut-category-row">
+            <button class="cat-chip active" data-cat="all">Tất cả</button>
+            <button class="cat-chip" data-cat="Phóng sự cưới">Phóng sự cưới</button>
+            <button class="cat-chip" data-cat="Chân dung">Chân dung</button>
+            <label class="cat-chip cat-import">
+              + Nhập .cube
+              <input id="importCubeInput" type="file" accept=".cube" hidden />
+            </label>
+          </div>
+          <div id="lutStrip" class="lut-strip"></div>
+          <div class="slider-row">
+            <span>Cường độ màu</span>
+            <input id="lutIntensity" type="range" min="0" max="100" value="85" />
+            <span id="lutIntensityVal" class="slider-val">85%</span>
+          </div>
+        </div>
+
+        <!-- Tab: Beauty -->
+        <div id="tab-beauty" class="tab-pane">
+          <div class="slider-row">
+            <span>Làm mịn da tự nhiên</span>
+            <input id="skinSmooth" type="range" min="0" max="100" value="0" />
+            <span id="skinSmoothVal" class="slider-val">0%</span>
+          </div>
+          <div class="slider-row">
+            <span>Sáng hồng làn da</span>
+            <input id="skinGlow" type="range" min="0" max="100" value="0" />
+            <span id="skinGlowVal" class="slider-val">0%</span>
+          </div>
+          <p class="panel-note">Nhận diện vùng tông da để giữ nguyên độ nét của mắt, tóc và phông nền.</p>
+        </div>
+
+        <!-- Tab: Basic Adjust -->
+        <div id="tab-adjust" class="tab-pane">
+          <div class="slider-row">
+            <span>Sáng / Tối</span>
+            <input id="adjExposure" type="range" min="-50" max="50" value="0" />
+            <span id="adjExposureVal" class="slider-val">0</span>
+          </div>
+          <div class="slider-row">
+            <span>Tương phản</span>
+            <input id="adjContrast" type="range" min="-40" max="50" value="0" />
+            <span id="adjContrastVal" class="slider-val">0</span>
+          </div>
+          <div class="slider-row">
+            <span>Độ ấm</span>
+            <input id="adjWarmth" type="range" min="-40" max="40" value="0" />
+            <span id="adjWarmthVal" class="slider-val">0</span>
+          </div>
+          <div class="slider-row">
+            <span>Độ rực màu</span>
+            <input id="adjSaturation" type="range" min="-50" max="50" value="0" />
+            <span id="adjSaturationVal" class="slider-val">0</span>
+          </div>
+        </div>
+
+        <!-- Tab: Crop & Frame -->
+        <div id="tab-crop" class="tab-pane">
+          <div class="option-group">
+            <span class="group-label">Tỉ lệ cắt ảnh</span>
+            <div class="pill-group" id="cropRatioGroup">
+              <button class="opt-pill active" data-crop="original">Gốc</button>
+              <button class="opt-pill" data-crop="4:5">4:5 (FB/IG)</button>
+              <button class="opt-pill" data-crop="2:3">2:3</button>
+              <button class="opt-pill" data-crop="1:1">1:1</button>
+              <button class="opt-pill" data-crop="16:9">16:9</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <span class="group-label">Logo &amp; Khung ảnh</span>
+            <div class="pill-group" id="frameStyleGroup">
+              <button class="opt-pill active" data-frame="none">Không khung</button>
+              <button class="opt-pill" data-frame="watermark">Logo Pimax</button>
+              <button class="opt-pill" data-frame="polaroid">Khung Polaroid</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Save Bar -->
+        <div class="editor-save-row">
+          <button id="resetEditBtn" class="glass-btn glass-btn-soft btn-compact">Đặt lại</button>
+          <button id="savePhotoBtn" class="glass-btn glass-btn-primary btn-save-main">
+            <span>↓</span> Lưu về điện thoại
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Safari Save Guide Sheet -->
+  <div id="saveGuideModal" class="guide-modal hidden" role="dialog" aria-modal="true">
+    <div class="guide-card glass-surface">
+      <h3>Ảnh đã sẵn sàng để lưu!</h3>
+      <p>Trên iPhone, bạn <strong>chạm giữ tay vào ảnh bên dưới</strong> rồi chọn <strong>“Lưu vào Ảnh”</strong> (hoặc “Add to Photos”).</p>
+      <img id="saveGuideImg" class="save-guide-img" alt="Ảnh đã chỉnh sửa" />
+      <button id="closeSaveGuideBtn" class="glass-btn glass-btn-primary btn-full">Đã hiểu, đóng lại</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="glass-toast hidden" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

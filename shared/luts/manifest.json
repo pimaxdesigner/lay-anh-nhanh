@@ -1,0 +1,92 @@
+[
+  {
+    "id": "wedding_warm_film",
+    "name": "Warm Film",
+    "category": "Phóng sự cưới",
+    "description": "Tông film ấm, giữ váy cưới tinh khôi",
+    "file": "wedding_warm_film.cube",
+    "size": 17,
+    "swatch": "#d4a373"
+  },
+  {
+    "id": "wedding_ivory_clean",
+    "name": "Trắng Ngà",
+    "category": "Phóng sự cưới",
+    "description": "Trong trẻo thanh lịch, khử ám đèn tiệc",
+    "file": "wedding_ivory_clean.cube",
+    "size": 17,
+    "swatch": "#e8dfd5"
+  },
+  {
+    "id": "wedding_golden_hour",
+    "name": "Nắng Chiều",
+    "category": "Phóng sự cưới",
+    "description": "Ánh mật ong dịu cho lễ ngoài trời",
+    "file": "wedding_golden_hour.cube",
+    "size": 17,
+    "swatch": "#e9b872"
+  },
+  {
+    "id": "wedding_moody_reception",
+    "name": "Tiệc Tối",
+    "category": "Phóng sự cưới",
+    "description": "Tương phản sâu lắng, giàu không khí",
+    "file": "wedding_moody_reception.cube",
+    "size": 17,
+    "swatch": "#5c6b73"
+  },
+  {
+    "id": "wedding_classic_bw",
+    "name": "Đen Trắng",
+    "category": "Phóng sự cưới",
+    "description": "B&W film phóng sự đầy cảm xúc",
+    "file": "wedding_classic_bw.cube",
+    "size": 17,
+    "swatch": "#8d8d8d"
+  },
+  {
+    "id": "portrait_creamy_skin",
+    "name": "Da Kem",
+    "category": "Chân dung",
+    "description": "Mịn màng tôn sắc da châu Á",
+    "file": "portrait_creamy_skin.cube",
+    "size": 17,
+    "swatch": "#e6b8a2"
+  },
+  {
+    "id": "portrait_korean_airy",
+    "name": "Hàn Quốc",
+    "category": "Chân dung",
+    "description": "Sáng nhẹ tươi tắn, dịu màu lá xanh",
+    "file": "portrait_korean_airy.cube",
+    "size": 17,
+    "swatch": "#f2d5c4"
+  },
+  {
+    "id": "portrait_editorial_neutral",
+    "name": "Tạp Chí",
+    "category": "Chân dung",
+    "description": "Màu trung tính sắc nét tự nhiên",
+    "file": "portrait_editorial_neutral.cube",
+    "size": 17,
+    "swatch": "#a8a29e"
+  },
+  {
+    "id": "portrait_sunset_glow",
+    "name": "Hoàng Hôn",
+    "category": "Chân dung",
+    "description": "Viền nắng ấm áp cho ngoại cảnh",
+    "file": "portrait_sunset_glow.cube",
+    "size": 17,
+    "swatch": "#d97757"
+  },
+  {
+    "id": "portrait_soft_vintage",
+    "name": "Cổ Điển",
+    "category": "Chân dung",
+    "description": "Fade nhẹ hoài niệm kiểu film cũ",
+    "file": "portrait_soft_vintage.cube",
+    "size": 17,
+    "swatch": "#b7a99a"
+  }
+]

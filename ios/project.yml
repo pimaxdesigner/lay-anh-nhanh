@@ -1,0 +1,41 @@
+name: LayAnhNhanh
+options:
+  bundleIdPrefix: com.pimaxstudio
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+targets:
+  LayAnhNhanh:
+    type: application
+    platform: iOS
+    sources:
+      - path: LayAnhNhanh
+      - path: ../shared/web-gallery
+        type: folder
+        buildPhase: resources
+      - path: ../shared/luts
+        type: folder
+        buildPhase: resources
+    info:
+      path: LayAnhNhanh/App/Info.plist
+      properties:
+        CFBundleDisplayName: Lấy Ảnh Nhanh
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: Kết nối với Canon EOS R6 Mark II và chia sẻ ảnh nhanh qua mã QR.
+        NSPhotoLibraryAddUsageDescription: Lưu ảnh khách đã chọn vào Thư viện ảnh khi cần.
+        NSCameraUsageDescription: Quét mã cấu hình nhanh khi cần.
+        UIBackgroundModes:
+          - fetch
+          - processing
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pimaxstudio.layanhnhanh
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: "NO"

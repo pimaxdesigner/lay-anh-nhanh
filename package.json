@@ -1,0 +1,12 @@
+{
+  "name": "lay-anh-nhanh",
+  "version": "1.0.0",
+  "description": "Pimax Studio - Lay Anh Nhanh (Canon EOS R6 Mark II)",
+  "type": "module",
+  "scripts": {
+    "start": "node simulator/server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
