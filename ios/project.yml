@@ -27,6 +27,8 @@ targets:
         CFBundleDisplayName: Lấy Ảnh Nhanh
         UILaunchScreen: {}
         NSLocalNetworkUsageDescription: Kết nối với Canon EOS R6 Mark II và chia sẻ ảnh nhanh qua mã QR.
+        NSBonjourServices:
+          - _ftp._tcp
         NSPhotoLibraryAddUsageDescription: Lưu ảnh khách đã chọn vào Thư viện ảnh khi cần.
         NSCameraUsageDescription: Quét mã cấu hình nhanh khi cần.
         UIBackgroundModes:

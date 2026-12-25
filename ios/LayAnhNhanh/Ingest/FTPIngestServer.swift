@@ -24,6 +24,7 @@ final class FTPIngestServer {
             let params = NWParameters.tcp
             params.allowLocalEndpointReuse = true
             let listener = try NWListener(using: params, on: NWEndpoint.Port(rawValue: port)!)
+            listener.service = NWListener.Service(name: "PimaxStudio", type: "_ftp._tcp")
             listener.stateUpdateHandler = { [weak self] state in
                 guard let self else { return }
                 switch state {
